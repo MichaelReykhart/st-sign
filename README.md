@@ -2,6 +2,8 @@
 
 <p align="center">A professional signing tool that runs locally on your device and stays entirely private.</p>
 
+<p align="center"><a href="https://michaelreykhart.github.io/st-sign/"><b>Open St. Sign</b></a></p>
+
 ![The editor with a signed sample agreement](assets/editor.png)
 
 **Print, sign, scan. Without the printer.** Sign on paper, take a photo and tap the signing line. You get the same result as a printed, signed and scanned document, in a few simple steps on your phone or computer.
@@ -20,7 +22,9 @@ Everyone has a right to privacy with their own documents and their own signature
 
 ## Use it
 
-Download [`docs/index.html`](docs/index.html) and open it in your browser. There is nothing to install, and it works offline.
+Open **[michaelreykhart.github.io/st-sign](https://michaelreykhart.github.io/st-sign/)** on your phone or computer. There is nothing to install.
+
+To use it offline, download [`docs/index.html`](docs/index.html) and open it in your browser.
 
 ## Features
 
