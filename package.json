@@ -1,0 +1,21 @@
+{
+  "name": "st-sign",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Sign PDFs in your browser. Nothing is uploaded.",
+  "author": "Michael Reykhart",
+  "license": "MIT",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node build.mjs && node --test tests/*.test.js"
+  },
+  "devDependencies": {
+    "@fontsource-variable/geist": "6.0.1",
+    "esbuild": "0.28.2",
+    "fflate": "0.8.4",
+    "pdf-lib": "1.17.1",
+    "pdfjs-dist": "4.10.38",
+    "playwright": "1.63.0"
+  }
+}

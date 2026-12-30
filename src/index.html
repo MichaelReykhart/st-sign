@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!--CSP-->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>St. Sign</title>
+<!--SEARCH-->
+<meta name="description" content="Sign PDFs in your browser. Runs locally on your device and stays entirely private.">
+<link rel="icon" href="data:image/svg+xml;base64,/*ICON*/">
+<style>/*CSS*/</style>
+</head>
+<body>
+<svg hidden>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6zM14 3v5h5M9 13h7M9 17h5"/></symbol>
+  <symbol id="i-sign" viewBox="0 0 24 24"><path d="M3 16c3-7 6-11 7-10 1 2-4 10-2 10s4-6 6-5c1 0-1 5 0 5 2 0 3-2 7-2M4 21h16"/></symbol>
+  <symbol id="i-date" viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></symbol>
+  <symbol id="i-text" viewBox="0 0 24 24"><path d="M5 7V5h14v2M12 5v14M9 19h6"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M8 5 4 9l4 4M4 9h10a5 5 0 0 1 0 10h-4"/></symbol>
+  <symbol id="i-redo" viewBox="0 0 24 24"><path d="m16 5 4 4-4 4M20 9H10a5 5 0 0 0 0 10h4"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-turn" viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2-5l2 2M19 4v5h-5"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><path d="M9 9h11v11H9zM5 15H4V4h11v1"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 2.5 20h19zM12 10v4M12 17v.1"/></symbol>
+</svg>
+
+<main id="start">
+  <section class="intro">
+    <div class="top"><!--LOGO-LIGHT--><p class="plate">A project for data privacy</p></div>
+    <div class="pitch">
+      <h1>Print, sign, scan. Without the printer.</h1>
+      <p class="lead">St.&nbsp;Sign is a professional signing tool that runs locally on this device and stays entirely private.</p>
+      <p>Sign on paper, take a photo and tap the signing line. You get the same result as a printed, signed and scanned document, in a few simple steps on your phone or computer.</p>
+      <a class="outline" href="#about">About this project</a>
+    </div>
+  </section>
+
+  <section class="work" aria-label="Choose your files">
+    <div id="sheet">
+      <i class="lines" aria-hidden="true"></i>
+      <label id="dropDoc">
+        <input type="file" id="fileDoc" accept="application/pdf,.pdf,image/*" multiple>
+        <canvas id="docCard" hidden></canvas>
+        <span class="ask"><svg><use href="#i-file"/></svg><b class="btn">Choose a document</b><small>PDF, or photos of the pages</small></span>
+        <span class="chip" id="docChip" hidden><b id="docName"></b><small id="docInfo"></small></span>
+      </label>
+      <div id="dropSig">
+        <label>
+          <input type="file" id="fileSig" accept="image/*">
+          <canvas id="sigCard" hidden></canvas>
+          <span class="ask"><b class="btn">Choose your signature</b></span>
+        </label>
+        <span class="flag" aria-hidden="true">Sign here</span>
+        <p><span id="sigInfo">Dark ink on white paper, in good, even light.</span> <button type="button" class="link" id="adjust" hidden>Adjust</button></p>
+      </div>
+    </div>
+    <p class="sample"><button type="button" class="link" id="sample">Try it with a sample document</button></p>
+  </section>
+
+  <p class="foot credit">Software by Michael Reykhart</p>
+</main>
+
+<main id="about" hidden>
+  <header>
+    <div class="top"><!--LOGO-LIGHT--><p class="plate">A project for data privacy</p><a class="outline" href="#start">Back to signing</a></div>
+    <div class="headline">
+      <div>
+        <h1 tabindex="-1">About St.&nbsp;Sign</h1>
+        <p>The result of printing, signing and scanning, made simple and private.</p>
+      </div>
+      <!--ART:layers-->
+    </div>
+  </header>
+
+  <section>
+    <h2>The same result as print, sign and scan</h2>
+    <div>
+      <p>For decades, the trusted way to return a signed document has been to print it, sign it by hand and scan it. The recipient gets an image of a signed page.</p>
+      <p>St.&nbsp;Sign gives you the same result in a simpler way. You still sign by hand, but only on a blank piece of paper. The protected scan then joins your handwriting and the document into a single image, just as a scanner would.</p>
+    </div>
+    <div class="compare wide">
+      <figure>
+        <svg viewBox="0 -14 300 190" role="img" aria-label="A page with the signature hovering above it as a separate layer"><path class="paper" d="M42 74l120-38 96 58-120 40z"/><path class="ln" d="M66 76l84-27M80 84l84-27M94 92l50-16M126 112l72-23"/><path class="up" d="M112 24v34M174 60v34M258 38v34"/><path class="lift" d="M112 24l84-20 62 34-84 22z"/><path class="sig" d="M142 38c12-16 20-24 21-18 1 8-10 18-5 18s12-15 17-14-2 11 2 11 10-10 14-9 0 8 5 7 14-7 26-11"/></svg>
+        <figcaption><b>Signed PDF</b>The signature is stored as a separate image on top of the page. A recipient can extract it cleanly and place it on another document.</figcaption>
+      </figure>
+      <figure class="best">
+        <svg viewBox="0 0 300 190" role="img" aria-label="A page with the signature as part of the page itself"><path class="paper" d="M42 84l120-38 96 58-120 40z"/><path class="ln" d="M66 86l84-27M80 94l84-27M94 102l50-16M126 122l72-23"/><path class="sig" d="M134 118c8-14 16-22 17-17 1 7-8 16-4 16s10-14 14-13-2 9 2 8 9-9 12-8 0 6 4 5 9-6 17-10"/></svg>
+        <figcaption><b>Protected scan <i>Recommended</i></b>Page and signature form a single image. The file contains no separate signature, and no hidden text, comments or author name.</figcaption>
+      </figure>
+    </div>
+    <div class="after">
+      <p>Compared with a scan from paper, you lose nothing in the file you send: there is no separate signature to extract. The natural limit is also the same. Someone could still cut a signature out of the image, as with any scanned page, which is why a new signature for each document matters.</p>
+      <p>Choose the signed PDF when the text needs to remain searchable or accessible to screen readers.</p>
+    </div>
+  </section>
+
+  <section class="tint">
+    <h2>A new signature for every document</h2>
+    <div>
+      <p>No two handwritten signatures are identical. Services that store a signature place the same image on every document. With St.&nbsp;Sign you write a new one each time, as you would on paper.</p>
+      <p>This keeps your signature authentic and makes copies easier to recognise: if the very same signature appears on a second document, it was almost certainly copied. St.&nbsp;Sign keeps no copy itself, so there is no stored signature that others could reuse.</p>
+    </div>
+    <div class="trio wide">
+      <figure><!--ART:signed1--><figcaption>Employment contract</figcaption></figure>
+      <figure><!--ART:signed2--><figcaption>Rental agreement</figcaption></figure>
+      <figure><!--ART:signed3--><figcaption>Declaration of consent</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>Three simple steps, also on your phone</h2>
+    <div>
+      <p>All you need is a pen, a piece of paper and your phone. There is nothing to install, no account to create and nothing to learn. It works the same way on a computer.</p>
+    </div>
+    <div class="steps wide">
+      <figure><!--ART:photograph--><figcaption><b>Photograph</b>Sign on white paper and take a photo in good, even light, without strong shadows. The paper and ruled lines are removed automatically.</figcaption></figure>
+      <figure><!--ART:tap--><figcaption><b>Place</b>Tap the signing line. The signature is set in a suitable size and can be moved or resized at any time.</figcaption></figure>
+      <figure><!--ART:send--><figcaption><b>Send</b>Save the protected scan. It has the clarity and page size of an office scan, ready to be sent.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="tint">
+    <h2>Privacy is a right, also for paperwork</h2>
+    <div>
+      <p>Everyone has a right to privacy with their own documents and their own signature. A contract can reveal where you live, what you earn and who you work with. A signature carries your consent. Both deserve to be handled with care.</p>
+      <p>Many online services require you to upload both to servers you cannot inspect. I created St.&nbsp;Sign as an alternative: a complete signing tool that does all of its work on your own device.</p>
+      <p class="by">Michael Reykhart<span>Creator of St.&nbsp;Sign</span></p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Why no data needs to be stored</h2>
+    <div>
+      <p>A server is only necessary when the work is done somewhere else. Modern browsers can open, display and write files on their own, so your device handles every step. Without a server, there is nothing to store and nothing that could be leaked from one.</p>
+    </div>
+    <div class="compare wide">
+      <figure><!--ART:cloud--><figcaption><b>Typical online service</b>Document and signature travel to a server. How long copies are kept there is up to the provider.</figcaption></figure>
+      <figure class="best"><!--ART:local--><figcaption><b>St.&nbsp;Sign</b>Document and signature stay in the memory of your browser tab until you close it.</figcaption></figure>
+    </div>
+    <h3>What happens on your device</h3>
+    <div>
+      <ol>
+        <li><b>Open</b><span>The browser provides a copy of the file you selected. The original on your device is never changed.</span></li>
+        <li><b>Display</b><span>The pages are drawn by pdf.js, the PDF viewer that is also built into Firefox.</span></li>
+        <li><b>Extract</b><span>An algorithm written for St.&nbsp;Sign measures the brightness of the paper and keeps only the ink of your signature.</span></li>
+        <li><b>Write</b><span>The library pdf-lib creates the new PDF in memory, and your browser saves it to your device.</span></li>
+        <li><b>Verify</b><span>The new PDF is opened again and compared with the original, page by page.</span></li>
+      </ol>
+      <p>None of these steps requires an account, a database or a cookie. When you close the tab, the data is discarded. <!--NETWORK--></p>
+      <p>The source code is public, so every statement on this page can be verified.</p>
+    </div>
+  </section>
+
+  <section class="tint">
+    <h2>Legal note</h2>
+    <div>
+      <p>We trust St.&nbsp;Sign and use it ourselves. It is provided free of charge and as it is, without any warranty. You use it at your own risk, and to the extent permitted by law, we accept no liability for damages or for the validity of signed documents.</p>
+      <p>Please check every document before you send it. A signature placed with St.&nbsp;Sign is a simple electronic signature. Some documents require a handwritten original or a qualified electronic signature, depending on your country and the type of document. Please use only your own signature.</p>
+      <a class="primary" href="#start">Sign a document</a>
+    </div>
+  </section>
+  <p class="credit">Software by Michael Reykhart</p>
+</main>
+
+<main id="editor" hidden>
+  <header>
+    <!--LOGO-->
+    <p id="title"><b></b><span></span></p>
+    <div class="group">
+      <button type="button" class="icon" id="undo" disabled aria-label="Undo" title="Undo (Ctrl+Z)"><svg><use href="#i-undo"/></svg></button>
+      <button type="button" class="icon" id="redo" disabled aria-label="Redo" title="Redo (Ctrl+Shift+Z)"><svg><use href="#i-redo"/></svg></button>
+    </div>
+    <div class="group" id="zoom">
+      <button type="button" class="icon" id="zoomOut" aria-label="Zoom out" title="Zoom out"><svg><use href="#i-minus"/></svg></button>
+      <button type="button" id="zoomFit" title="Fit to width">100%</button>
+      <button type="button" class="icon" id="zoomIn" aria-label="Zoom in" title="Zoom in"><svg><use href="#i-plus"/></svg></button>
+    </div>
+    <button type="button" class="icon" id="turn" hidden aria-label="Rotate pages" title="Rotate pages"><svg><use href="#i-turn"/></svg></button>
+    <button type="button" id="reset"><svg><use href="#i-close"/></svg><span>Close</span></button>
+  </header>
+
+  <nav id="rail" aria-label="Pages" hidden></nav>
+
+  <div id="stage" tabindex="-1">
+    <p id="notice" hidden></p>
+    <div id="pages"></div>
+  </div>
+  <p id="hint" aria-live="polite"></p>
+
+  <aside aria-label="Tools">
+    <section id="tools">
+      <h2>Add to page</h2>
+      <div class="tools">
+        <button type="button" data-tool="sig" aria-pressed="false" aria-keyshortcuts="S"><span class="thumb"><img id="sigThumb" alt=""></span><svg><use href="#i-sign"/></svg><span>Signature</span><kbd>S</kbd></button>
+        <button type="button" data-tool="date" aria-pressed="false" aria-keyshortcuts="D"><svg><use href="#i-date"/></svg><span>Date</span><kbd>D</kbd></button>
+        <button type="button" data-tool="text" aria-pressed="false" aria-keyshortcuts="T"><svg><use href="#i-text"/></svg><span>Text</span><kbd>T</kbd></button>
+      </div>
+      <button type="button" class="link" id="settings">Adjust signature</button>
+    </section>
+
+    <section id="selected" hidden>
+      <h2 id="selTitle"></h2>
+      <input type="text" id="text" autocomplete="off" maxlength="120" aria-label="Text">
+      <label class="range" for="size">Size<input type="range" id="size" step="0.5"></label>
+    </section>
+
+    <section id="output">
+      <h2>Save as</h2>
+      <div class="formats" role="radiogroup" aria-label="Save as">
+        <label><input type="radio" name="format" value="scan" checked><span><b>Protected scan <i>Recommended</i></b><small>The same result as print, sign and scan. No separate signature to extract.</small></span></label>
+        <label><input type="radio" name="format" value="pdf"><span><b>Signed PDF</b><small>Text remains sharp and selectable.</small></span></label>
+      </div>
+      <button type="button" class="primary" id="save" disabled>Download</button>
+    </section>
+    <p class="credit">Software by Michael Reykhart</p>
+  </aside>
+</main>
+
+<dialog id="sigDlg" aria-labelledby="sigTitle">
+  <header><h2 id="sigTitle">Adjust signature</h2><button type="button" class="icon" data-close aria-label="Close"><svg><use href="#i-close"/></svg></button></header>
+  <div id="sigPaper"><canvas id="sigView" aria-label="Signature preview"></canvas></div>
+  <p id="sigNote" class="note" hidden></p>
+  <div class="field"><span>Ink</span><div class="seg" role="radiogroup" aria-label="Ink colour">
+    <label><input type="radio" name="ink" value="orig" checked><span>Original</span></label>
+    <label><input type="radio" name="ink" value="blue"><span>Blue</span></label>
+    <label><input type="radio" name="ink" value="black"><span>Black</span></label></div></div>
+  <label class="field" for="faint"><span>Faint strokes</span><input type="range" id="faint" min="-1" max="1" step="0.1" value="0"></label>
+  <div class="field"><span>Photo</span><div class="row"><button type="button" id="rotate">Rotate</button><button type="button" id="crop" aria-pressed="false">Crop</button><button type="button" id="replace">Replace</button></div></div>
+  <footer><button type="button" class="primary" data-close>Done</button></footer>
+</dialog>
+
+<dialog id="pwDlg" aria-labelledby="pwTitle">
+  <form id="pwForm">
+    <header><h2 id="pwTitle">This PDF needs a password</h2></header>
+    <input id="pw" type="password" autocomplete="off" aria-labelledby="pwTitle">
+    <p id="pwNote" class="note warn" hidden>That password did not work.</p>
+    <footer><button type="button" data-close>Cancel</button><button type="submit" class="primary">Open</button></footer>
+  </form>
+</dialog>
+
+<dialog id="outDlg" aria-labelledby="outTitle">
+  <header><span id="outIcon"><svg><use href="#i-check"/></svg></span><h2 id="outTitle"></h2></header>
+  <p id="outFile"><b></b><small></small></p>
+  <p id="outText"></p>
+  <footer><button type="button" data-close>Back to document</button><button type="button" id="share" hidden>Share</button><a class="primary" id="link" download>Download again</a></footer>
+</dialog>
+
+<div id="toast" role="alert" hidden></div>
+<!--DATA-->
+<!--JS-->
+</body>
+</html>
