@@ -24,7 +24,9 @@ Everyone has a right to privacy with their own documents and their own signature
 
 Open **[michaelreykhart.github.io/st-sign](https://michaelreykhart.github.io/st-sign/)** on your phone or computer. There is nothing to install.
 
-To use it offline, download [`docs/index.html`](docs/index.html) and open it in your browser.
+To keep it on an iPhone like an app, open the website in Safari, tap Share and choose "Add to Home Screen". It then also works offline.
+
+Alternatively, download [`docs/index.html`](docs/index.html) and open it in your browser. That single file works on its own.
 
 ## Features
 
@@ -39,7 +41,7 @@ To use it offline, download [`docs/index.html`](docs/index.html) and open it in 
 ## Privacy
 
 - **No connections.** The page carries a [content security policy](https://developer.mozilla.org/docs/Web/HTTP/Guides/CSP) with `connect-src 'none'`, so the browser itself refuses to send anything. A test checks this.
-- **No storage.** No cookies and no local storage. Close the tab and everything is gone.
+- **No storage of your files.** No cookies and no local storage. The website keeps a copy of the app itself for offline use, never your documents or your signature. Close it and your data is gone.
 - **No hidden data.** A protected scan contains no hidden text, comments or author name. As with paper, a signature could still be cut out of the image, so the format makes misuse harder but cannot rule it out.
 
 ## Limitations
@@ -69,6 +71,7 @@ Keyboard shortcuts in the editor: `S` signature, `D` date, `T` text, `Ctrl+Z` un
 
 | File | Purpose |
 | --- | --- |
+| `src/sw.js` | Keeps a copy of the app for offline use |
 | `src/main.js` | Entry point and start page |
 | `src/document.js` | Opens PDFs and photos of pages |
 | `src/signature.js` | Turns a photo into a clean signature |

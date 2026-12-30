@@ -29,11 +29,19 @@ function page(slots) {
 
 // This policy makes the browser block every connection to the outside.
 const hash = createHash('sha256').update(app).digest('base64');
-const csp = `default-src 'none'; script-src 'sha256-${hash}' 'wasm-unsafe-eval'; worker-src blob:; child-src blob:; style-src 'unsafe-inline'; img-src blob: data:; font-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'`;
+const csp = `default-src 'none'; script-src 'sha256-${hash}' 'wasm-unsafe-eval'; worker-src blob: 'self'; child-src blob:; style-src 'unsafe-inline'; img-src blob: data: 'self'; manifest-src 'self'; font-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'`;
+const appHead = [
+  '<meta name="application-name" content="St. Sign">', '<meta name="apple-mobile-web-app-title" content="St. Sign">',
+  '<meta name="apple-mobile-web-app-capable" content="yes">', '<meta name="mobile-web-app-capable" content="yes">',
+  '<meta name="theme-color" content="#0a5f41">', '<link rel="apple-touch-icon" href="icon-180.png">'].join('\n');
 mkdirSync(new URL('./docs', import.meta.url), { recursive: true });
-const html = page({ '<!--CSP-->': `<meta http-equiv="Content-Security-Policy" content="${csp}">`, '<!--SEARCH-->': '', '<!--NETWORK-->': 'In addition, a security policy built into the page instructs your browser to refuse every connection. St.&nbsp;Sign therefore also works offline.' });
+const html = page({ '<!--CSP-->': `<meta http-equiv="Content-Security-Policy" content="${csp}">`, '<!--SEARCH-->': '', '<!--NETWORK-->': 'In addition, a security policy built into the page blocks connections to other servers. Your browser keeps a copy of the app itself so that St.&nbsp;Sign also works offline, but never your documents or your signature.', '<!--APP-->': appHead, '<!--INSTALL-->': '<p>You can also keep St.&nbsp;Sign on your phone like an app. On an iPhone, open the website in Safari, tap Share and choose “Add to Home Screen”.</p>' });
 writeFileSync(new URL('./docs/index.html', import.meta.url), html);
+// The service worker keeps a copy of the app for offline use. Its version changes with the content.
+const files = ['./', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
+const version = createHash('sha256').update(html).update(read('./docs/manifest.webmanifest')).digest('hex').slice(0, 12);
+writeFileSync(new URL('./docs/sw.js', import.meta.url), read('./src/sw.js').toString().replace("'/*VERSION*/'", `'st-sign-${version}'`).replace("['/*FILES*/']", JSON.stringify(files)));
 console.log(`docs/index.html ${(html.length / 1048576).toFixed(2)} MB`);
 
 // Optional second build for hosts that set their own content policy.
-if (process.argv[2]) writeFileSync(process.argv[2], page({ '<!--CSP-->': '', '<!--NETWORK-->': 'Nothing is ever uploaded.', '<!--SEARCH-->': '<meta name="claude:search" content="St. Sign is a tool for signing PDFs in the browser. You pick a document and a photo of your signature, click where it goes, add a date or text and download the PDF. Street sign green beside a sheet of white paper, then an editor with a side panel. Also: PDF signer, e-sign tool.">' }));
+if (process.argv[2]) writeFileSync(process.argv[2], page({ '<!--CSP-->': '', '<!--NETWORK-->': 'Nothing is ever uploaded.', '<!--APP-->': '', '<!--INSTALL-->': '', '<!--SEARCH-->': '<meta name="claude:search" content="St. Sign is a tool for signing PDFs in the browser. You pick a document and a photo of your signature, click where it goes, add a date or text and download the PDF. Street sign green beside a sheet of white paper, then an editor with a side panel. Also: PDF signer, e-sign tool.">' }));

@@ -144,8 +144,14 @@ function present(doc, imagePages, problem, format) {
   let canShare = false;
   try { canShare = !window.claude && matchMedia('(pointer:coarse)').matches && navigator.canShare({ files: [asFile()] }); } catch { /* sharing not available */ }
   show($('share'), canShare);
+  // As a home screen app, the share sheet is the dependable way to save a file on a phone.
+  const viaShare = canShare && (matchMedia('(display-mode:standalone)').matches || navigator.standalone === true);
+  $('share').textContent = viaShare ? 'Save or share' : 'Share';
+  $('share').classList.toggle('primary', viaShare);
+  link.classList.toggle('plain', viaShare);
+  if (viaShare && !problem) link.textContent = 'Download';
   $('outDlg').showModal();
-  if (!problem) link.click();
+  if (!problem && !viaShare) link.click();
 }
 const asFile = () => new File([file.bytes], file.name, { type: 'application/pdf' });
 

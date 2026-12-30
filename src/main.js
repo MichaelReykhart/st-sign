@@ -92,6 +92,13 @@ function route() {
 addEventListener('hashchange', route);
 route();
 
+// ---------- home screen app ----------
+// Only on the website. A downloaded copy opened as a file needs none of this.
+if (document.querySelector('meta[name=application-name]') && location.protocol.startsWith('http')) {
+  document.head.append(Object.assign(document.createElement('link'), { rel: 'manifest', href: 'manifest.webmanifest' }));
+  navigator.serviceWorker?.register('sw.js').catch(() => { /* the app still works, just not offline */ });
+}
+
 // ---------- dialogs and leaving ----------
 for (const id of ['settings', 'adjust']) $(id).addEventListener('click', () => $('sigDlg').showModal());
 document.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => b.closest('dialog').close()));

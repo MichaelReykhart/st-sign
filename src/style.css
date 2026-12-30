@@ -182,7 +182,7 @@ dialog footer{display:flex;justify-content:flex-end;gap:8px;margin-top:20px;padd
 .seg span{display:grid;place-items:center;min-height:30px;border-radius:6px;color:var(--soft)}.seg input:checked+span{background:var(--panel);color:var(--ink);font-weight:500;box-shadow:0 0 0 1px var(--line),0 1px 2px #0002}
 #outIcon{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--wash);color:var(--brand)}.unsure #outIcon{color:var(--bad);background:none}
 #outFile{padding:11px 14px;border:1px solid var(--line);border-radius:8px}#outFile b{display:block;font-weight:500;overflow-wrap:anywhere}#outFile small{font-size:13px;color:var(--soft)}
-#outText{color:var(--soft)}
+#outText{color:var(--soft)}a.primary.plain{background:var(--panel);border-color:var(--line);color:var(--ink)}dialog footer{flex-wrap:wrap}
 #toast{position:fixed;z-index:40;left:50%;top:20px;transform:translateX(-50%);width:max-content;max-width:min(520px,calc(100vw - 28px));padding:11px 16px;border-radius:8px;background:#121714;color:#fff;font-size:15px;font-weight:500;box-shadow:0 8px 28px #0005}
 
 @media(pointer:coarse){button,input[type=text],input[type=password],a.primary{min-height:44px}.icon{width:44px}kbd{display:none}.link{min-height:0;padding:8px 0}.bar button{width:44px;min-height:44px}.seg span{min-height:40px}.grip{width:14px;height:14px}.item.text .se{right:-24px;bottom:-22px}input[type=text],input[type=password]{font-size:16px}}
